@@ -14,7 +14,7 @@ tags:
 
 ## 当前状态
 
-- 版本：`v0.1.0` 预览版，发布前验证阶段。
+- 版本：`v0.1.0` 预览版，发布候选阶段。
 - Skill：中文主用、英文次用，根入口为 `SKILL.md`。
 - 核心：`scripts/uve.py`，标准库实现，FFmpeg/ffprobe 为系统依赖。
 - 安装：`scripts/install.py`，覆盖 Codex、Claude Code、Gemini CLI、OpenClaw 和通用 Agent Skills。
@@ -32,8 +32,8 @@ tags:
 
 ## 正在进行
 
-- 首轮 CI 已定位 Python 3.9、Windows 中文终端和 macOS `libass` 环境差异；修复后等待第二轮矩阵验证。
-- 三平台全绿后发布 `v0.1.0` 并安装到本机 Codex。
+- 跨平台修复已在 Windows、macOS、Ubuntu × Python 3.9/3.12 全部通过。
+- 等待最终文档提交的 CI 后发布 `v0.1.0`，再安装到本机 Codex。
 
 ## 已知问题
 
