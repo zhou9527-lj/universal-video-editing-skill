@@ -48,3 +48,5 @@ Claude Code 可把仓库复制到 `~/.claude/skills/universal-video-editing-skil
 - FFmpeg 和 ffprobe
 - faster-whisper（字幕和语义剪辑推荐）
 - NVIDIA GPU（可选，自动启用 CUDA/NVENC）
+
+macOS 的基础剪辑可使用普通 FFmpeg；动态字幕烧录需要包含 `libass/subtitles` filter 的完整构建，Homebrew 安装命令为 `brew install ffmpeg-full`。

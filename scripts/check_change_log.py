@@ -16,6 +16,17 @@ ROOT = Path(__file__).resolve().parents[1]
 LOG_DIR = ROOT / "knowledge-base" / "变更日志"
 HANDOFF = "knowledge-base/00-Agent接管入口.md"
 REQUIRED_HEADINGS = ("## 变更内容", "## 变更原因", "## 影响文件", "## 验证结果", "## 遗留问题", "## 下一步")
+
+
+def configure_console() -> None:
+    """Prefer UTF-8 output without failing on redirected streams."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if callable(reconfigure):
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (AttributeError, ValueError):
+                pass
 MATERIAL_PREFIXES = ("SKILL.md", "scripts/", "assets/", "references/", "agents/", "tests/", ".github/")
 
 
@@ -72,6 +83,7 @@ def validate_handoff() -> List[str]:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    configure_console()
     parser = argparse.ArgumentParser(description="检查 Obsidian 变更记录门禁")
     parser.add_argument("--base", help="Git 比较基线，例如 origin/main 或 HEAD^；省略时检查全部文档")
     args = parser.parse_args(argv)

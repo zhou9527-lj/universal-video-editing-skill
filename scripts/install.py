@@ -18,6 +18,17 @@ PAYLOAD = ("SKILL.md", "agents", "scripts", "references", "assets", "LICENSE")
 AGENTS = ("codex", "claude", "gemini", "openclaw", "generic")
 
 
+def configure_console() -> None:
+    """Prefer UTF-8 output without failing on redirected streams."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if callable(reconfigure):
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (AttributeError, ValueError):
+                pass
+
+
 class InstallError(RuntimeError):
     pass
 
@@ -105,6 +116,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    configure_console()
     args = build_parser().parse_args(argv)
     if not (SOURCE_ROOT / "SKILL.md").is_file():
         print("错误：安装器必须从完整仓库中运行", file=sys.stderr)

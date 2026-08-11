@@ -19,7 +19,7 @@ tags:
 - 核心：`scripts/uve.py`，标准库实现，FFmpeg/ffprobe 为系统依赖。
 - 安装：`scripts/install.py`，覆盖 Codex、Claude Code、Gemini CLI、OpenClaw 和通用 Agent Skills。
 - 知识门禁：`scripts/check_change_log.py` 与 GitHub Actions。
-- 发布目标：公开仓库 `zhou9527-lj/universal-video-editing-skill`，MIT，GitHub Release `v0.1.0`。
+- 仓库：已推送公开仓库 `zhou9527-lj/universal-video-editing-skill`，MIT；待 GitHub Release `v0.1.0`。
 
 ## 已实现能力
 
@@ -32,8 +32,8 @@ tags:
 
 ## 正在进行
 
-- 等待 GitHub Actions 的 Windows、macOS、Linux 远程验证。
-- 初始化 Git、推送远程并发布 `v0.1.0`。
+- 首轮 CI 已定位 Python 3.9、Windows 中文终端和 macOS `libass` 环境差异；修复后等待第二轮矩阵验证。
+- 三平台全绿后发布 `v0.1.0` 并安装到本机 Codex。
 
 ## 已知问题
 
@@ -42,6 +42,7 @@ tags:
 - 动态字幕已经按输出时间轴重建，但首版只提供 `social`、`bold`、`clean` 三种基础样式。
 - 云供应商接口不在 CI 中真实调用，只做无密钥路径和结构测试。
 - 字幕烧录依赖 FFmpeg 的 `subtitles/libass` filter。
+- macOS 使用 Homebrew 时，动态字幕烧录需要 `ffmpeg-full`；普通 `ffmpeg` 只支持不依赖 `libass` 的基础流程。
 
 ## 接管步骤
 

@@ -72,6 +72,24 @@ def json_write(path: Path, value: Any) -> None:
     temporary.replace(path)
 
 
+def text_write(path: Path, value: str, encoding: str = "utf-8") -> None:
+    """Write text with stable newlines on every supported Python version."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding=encoding, newline="\n") as handle:
+        handle.write(value)
+
+
+def configure_console() -> None:
+    """Prefer UTF-8 output without failing on redirected streams."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if callable(reconfigure):
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (AttributeError, ValueError):
+                pass
+
+
 def command_exists(name: str) -> bool:
     return shutil.which(name) is not None
 
@@ -276,15 +294,14 @@ def cmd_init(args: argparse.Namespace) -> int:
         "preset_config": preset,
     }
     json_write(project_file, project)
-    (output / "project.md").write_text(
+    text_write(
+        output / "project.md",
         "# 剪辑项目\n\n"
         f"- 项目：`{project_id}`\n"
         f"- 预设：`{args.preset}`\n"
         f"- 模式：`{args.mode}`\n"
         "- 当前状态：已初始化\n\n"
         "## 决策记录\n\n- 待填写。\n",
-        encoding="utf-8",
-        newline="\n",
     )
     print(str(output))
     return 0
@@ -432,8 +449,7 @@ def write_srt(path: Path, segments: Iterable[Dict[str, Any]]) -> None:
         if not text:
             continue
         lines.extend([str(index), f"{srt_time(start)} --> {srt_time(end)}", text, ""])
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    text_write(path, "\n".join(lines))
 
 
 def ass_time(seconds: float) -> str:
@@ -491,8 +507,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             text_value = ass_escape(str(segment.get("text", "")).strip())
             if text_value:
                 events.append(f"Dialogue: 0,{ass_time(segment_start)},{ass_time(segment_end)},Caption,,0,0,0,,{{\\fad(80,80)}}{text_value}")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(header + "\n".join(events) + "\n", encoding="utf-8-sig", newline="\n")
+    text_write(path, header + "\n".join(events) + "\n", encoding="utf-8-sig")
 
 
 def transcribe_faster_whisper(path: Path, model_name: str, language: Optional[str], device: str) -> Dict[str, Any]:
@@ -975,8 +990,7 @@ def cmd_preview(args: argparse.Namespace) -> int:
     plan = json_read(plan_path(project, args.plan))
     inventory = json_read(project / "analysis" / "inventory.json")
     output = project / "preview" / "index.html"
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(preview_document(project, plan, inventory), encoding="utf-8", newline="\n")
+    text_write(output, preview_document(project, plan, inventory))
     print(str(output))
     return 0
 
@@ -1157,7 +1171,7 @@ def render_plan(project: Path, project_data: Dict[str, Any], plan: Dict[str, Any
         durations.append(normalize_segment(segment, source_root, output, width, height, fps, output_config["fit"]))
         normalized.append(output)
     concat_file = work / "concat.txt"
-    concat_file.write_text("".join(f"file '{concat_quote(path)}'\n" for path in normalized), encoding="utf-8", newline="\n")
+    text_write(concat_file, "".join(f"file '{concat_quote(path)}'\n" for path in normalized))
     current = work / "rough.mp4"
     run_command(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(concat_file), "-c", "copy", str(current)])
     bgm = plan.get("bgm")
@@ -1355,6 +1369,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    configure_console()
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
