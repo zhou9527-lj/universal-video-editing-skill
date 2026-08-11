@@ -1,7 +1,7 @@
 ---
 title: Agent 接管入口
 version: 0.1.0
-status: implementation
+status: released
 updated: 2026-08-11
 tags:
   - handoff
@@ -10,16 +10,17 @@ tags:
 
 # Agent 接管入口
 
-任何接管开发的 Agent 必须先读本页，再读 [[01-产品目标]]、[[02-系统架构]]、[[03-开发规范]] 和最新一条 [[变更日志/2026-08-11-动态字幕与发布前验证|动态字幕与发布前验证]]。
+任何接管开发的 Agent 必须先读本页，再读 [[01-产品目标]]、[[02-系统架构]]、[[03-开发规范]] 和最新一条 [[变更日志/2026-08-11-v0.1.0发布|v0.1.0 发布]]。
 
 ## 当前状态
 
-- 版本：`v0.1.0` 预览版，发布候选阶段。
+- 版本：`v0.1.0` 公开预览版，已发布。
 - Skill：中文主用、英文次用，根入口为 `SKILL.md`。
 - 核心：`scripts/uve.py`，标准库实现，FFmpeg/ffprobe 为系统依赖。
 - 安装：`scripts/install.py`，覆盖 Codex、Claude Code、Gemini CLI、OpenClaw 和通用 Agent Skills。
 - 知识门禁：`scripts/check_change_log.py` 与 GitHub Actions。
-- 仓库：已推送公开仓库 `zhou9527-lj/universal-video-editing-skill`，MIT；待 GitHub Release `v0.1.0`。
+- 仓库：`https://github.com/zhou9527-lj/universal-video-editing-skill`，MIT，GitHub Release `v0.1.0` 已发布。
+- 本机：已安装到 Codex 用户级目录 `C:\Users\Administrator\.codex\skills\universal-video-editing-skill`。
 
 ## 已实现能力
 
@@ -30,10 +31,10 @@ tags:
 - 无服务器 HTML 审片页，可下载修改后的剪辑计划。
 - 源素材只读、输出隔离、覆盖确认、密钥不落盘。
 
-## 正在进行
+## 后续重点
 
-- 跨平台修复已在 Windows、macOS、Ubuntu × Python 3.9/3.12 全部通过。
-- 等待最终文档提交的 CI 后发布 `v0.1.0`，再安装到本机 Codex。
+- 用真实中文长口播验证“去停顿、选三条高光、9:16 动态字幕”首要验收场景。
+- 收集问题后再规划 `v0.2.0`，不要在没有使用证据时扩张功能。
 
 ## 已知问题
 
