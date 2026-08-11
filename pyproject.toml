@@ -1,0 +1,11 @@
+[project]
+name = "universal-video-editing-skill"
+version = "0.1.0"
+description = "A Chinese-first, cross-agent skill for deterministic multi-scenario video editing."
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "zhou9527-lj"}]
+
+[tool.ruff]
+line-length = 140
+target-version = "py39"

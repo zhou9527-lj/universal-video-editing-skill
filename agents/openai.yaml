@@ -1,0 +1,6 @@
+interface:
+  display_name: "通用自动视频剪辑"
+  short_description: "面向多场景的自动剪辑、字幕、重构、审片与跨平台导出工具"
+  default_prompt: "使用 $universal-video-editing-skill 分析素材、生成可审阅剪辑方案并安全输出成片。"
+policy:
+  allow_implicit_invocation: true

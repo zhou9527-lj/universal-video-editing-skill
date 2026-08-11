@@ -1,0 +1,7 @@
+{
+  "name": "social",
+  "target_duration": 30,
+  "output": {"width": 1080, "height": 1920, "fps": 30, "fit": "cover"},
+  "subtitle_mode": "burn",
+  "selection": "hook-first"
+}
